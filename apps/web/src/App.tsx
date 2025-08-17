@@ -11,7 +11,7 @@ import {
 } from "./components/ui/form";
 import { Input } from "./components/ui/input";
 import { Button } from "./components/ui/button";
-import { MailPayloadSchema } from "@mailq/util/zod";
+import { MailPayloadSchema } from "@mailq/utils/zod";
 import { Select, SelectItem } from "./components/ui/select";
 
 type FormData = z.infer<typeof MailPayloadSchema>;

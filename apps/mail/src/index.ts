@@ -1,4 +1,5 @@
 import "dotenv/config"; // It must be the first import
+import "./lib/bullMQ/workers/workers.js";
 
 import { serve } from '@hono/node-server'
 import app from './app.js'

@@ -12,17 +12,29 @@ import {
 import { Input } from "./components/ui/input";
 import { Button } from "./components/ui/button";
 import { MailPayloadSchema } from "@mailq/utils/zod";
-import { Select, SelectItem } from "./components/ui/select";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "./components/ui/select";
+import { Textarea } from "./components/ui/textarea";
 
 type FormData = z.infer<typeof MailPayloadSchema>;
 
-export default function MailForm() {
+export default function App() {
   const form = useForm<FormData>({
     resolver: zodResolver(MailPayloadSchema),
     defaultValues: {
-      to: "",
-      subject: "",
-      html: "",
+      to: "user@google.com",
+      subject: "Welcome to Our App 🎉",
+      html: `<div style="font-family: Arial, sans-serif; line-height:1.5">
+        <h1>Welcome!</h1>
+        <p>Hi there,</p>
+        <p>Thank you for signing up. We're excited to have you on board 🚀</p>
+        <p>– The Team</p>
+      </div>`,
       priority: "medium",
     },
   });
@@ -72,7 +84,7 @@ export default function MailForm() {
             <FormItem>
               <FormLabel>HTML Content</FormLabel>
               <FormControl>
-                <Input type="text" placeholder="HTML content" {...field} />
+                <Textarea placeholder="HTML content" {...field} />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -84,13 +96,18 @@ export default function MailForm() {
           render={({ field }) => (
             <FormItem>
               <FormLabel>Priority</FormLabel>
-              <FormControl>
-                <Select {...field}>
+              <Select onValueChange={field.onChange} defaultValue={field.value}>
+                <FormControl>
+                  <SelectTrigger className="w-full">
+                    <SelectValue placeholder="Select priority" />
+                  </SelectTrigger>
+                </FormControl>
+                <SelectContent className="w-full">
                   <SelectItem value="high">High</SelectItem>
                   <SelectItem value="medium">Medium</SelectItem>
                   <SelectItem value="low">Low</SelectItem>
-                </Select>
-              </FormControl>
+                </SelectContent>
+              </Select>
               <FormMessage />
             </FormItem>
           )}

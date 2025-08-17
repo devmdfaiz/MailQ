@@ -1,5 +1,5 @@
 {
-  "name": "mail",
+  "name": "@mailq/mail",
   "type": "module",
   "scripts": {
     "dev": "tsx watch src/index.ts",

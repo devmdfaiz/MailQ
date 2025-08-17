@@ -38,6 +38,9 @@ importers:
       '@hono/zod-validator':
         specifier: ^0.7.2
         version: 0.7.2(hono@4.9.2)(zod@4.0.17)
+      '@mailq/bullmq':
+        specifier: workspace:*
+        version: link:../../packages/bullmq
       '@mailq/utils':
         specifier: workspace:*
         version: link:../../packages/utils
@@ -109,6 +112,34 @@ importers:
       typescript:
         specifier: ^5
         version: 5.9.2
+
+  packages/bullmq:
+    dependencies:
+      '@mailq/utils':
+        specifier: workspace:*
+        version: link:../utils
+      bullmq:
+        specifier: ^5.58.0
+        version: 5.58.0
+      ioredis:
+        specifier: ^5.7.0
+        version: 5.7.0
+    devDependencies:
+      '@types/node':
+        specifier: ^24.3.0
+        version: 24.3.0
+      tsc-alias:
+        specifier: ^1.8.16
+        version: 1.8.16
+      tsx:
+        specifier: ^4.20.4
+        version: 4.20.4
+      typescript:
+        specifier: ^5.9.2
+        version: 5.9.2
+      zod:
+        specifier: ^4.0.17
+        version: 4.0.17
 
   packages/utils:
     devDependencies:

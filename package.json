@@ -1,7 +1,6 @@
 {
   "name": "MailQ",
   "version": "0.0.1",
-  "main": "index.js",
   "scripts": {},
   "author": "Md Faizan",
   "packageManager": "pnpm@10.11.0"

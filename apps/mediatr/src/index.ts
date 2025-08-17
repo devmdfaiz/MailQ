@@ -1,4 +1,4 @@
-import "dotenv/config"
+import "dotenv/config"; // It must be the first import
 
 import { serve } from '@hono/node-server'
 import app from './app.js'

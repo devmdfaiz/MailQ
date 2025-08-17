@@ -18,8 +18,11 @@
   },
   "devDependencies": {
     "@types/node": "^20.11.17",
+    "dotenv": "^17.2.1",
     "tsc-alias": "^1.8.16",
     "tsx": "^4.7.1",
-    "typescript": "^5.8.3"
+    "typescript": "^5.8.3",
+    "vite-tsconfig-paths": "^5.1.4",
+    "vitest": "^3.2.4"
   }
 }

@@ -9,7 +9,7 @@
     }
   },
   "scripts": {
-    "dev": "tsx --watch",
+    "dev": "tsc --watch",
     "build": "tsc && tsc-alias"
   },
   "dependencies": {

@@ -1,7 +1,10 @@
 {
   "name": "MailQ",
   "version": "0.0.1",
-  "scripts": {},
+  "scripts": {
+    "dev": "pnpm run -r --parallel --aggregate-output dev",
+    "build": "pnpm run -r build"
+  },
   "author": "Md Faizan",
   "packageManager": "pnpm@10.11.0"
 }

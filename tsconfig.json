@@ -1,0 +1,16 @@
+{
+  // "files" is an array of files to include in the root project.
+  // In a monorepo, we leave this empty because the root doesn't contain code directly.
+  "files": [],
+
+  // "references" lists all the TypeScript projects (packages/apps) in the monorepo.
+  // This enables TypeScript Project References, which are crucial in a monorepo setup.
+  // Each reference points to a package or app that has its own tsconfig.json.
+  "references": [
+    // Reference to the utils package (e.g., shared utility functions/types).
+    // This allows other packages/apps to depend on and use types from utils.
+    { "path": "./apps/mail" },
+    { "path": "./apps/mediatr" },
+    { "path": "./apps/web" },
+  ]
+}

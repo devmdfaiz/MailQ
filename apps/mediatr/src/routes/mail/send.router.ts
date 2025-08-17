@@ -1,10 +1,6 @@
 import { zValidator } from "@hono/zod-validator";
 import { MailPayloadSchema } from "@mailq/utils/zod";
-import {
-  sendMailHighPriorityQueue,
-  sendMailMediumPriorityQueue,
-  sendMailLowPriorityQueue,
-} from "@mediatr/bullMQ/queues/queues.bullmq.js";
+import { queues } from "@mediatr/bullMQ/config.bullmq.js"
 import { Hono } from "hono";
 
 const mailRouter = new Hono();
@@ -15,21 +11,21 @@ mailRouter.get("/send", zValidator("json", MailPayloadSchema), async (c) => {
   const { priority, ...bodyWithoutPriority } = body;
 
   if (priority === "high") {
-    await sendMailHighPriorityQueue.add(
+    await queues.sendMailHighPriorityQueue.add(
       "high-priority-mail",
       bodyWithoutPriority
     );
   }
 
   if (priority === "medium") {
-    await sendMailMediumPriorityQueue.add(
+    await queues.sendMailMediumPriorityQueue.add(
       "medium-priority-mail",
       bodyWithoutPriority
     );
   }
 
   if (priority === "low") {
-    await sendMailLowPriorityQueue.add(
+    await queues.sendMailLowPriorityQueue.add(
       "low-priority-mail",
       bodyWithoutPriority
     );

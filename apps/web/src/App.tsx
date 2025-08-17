@@ -20,6 +20,8 @@ import {
   SelectValue,
 } from "./components/ui/select";
 import { Textarea } from "./components/ui/textarea";
+import axios, { AxiosError } from "axios";
+import { toast } from "sonner";
 
 type FormData = z.infer<typeof MailPayloadSchema>;
 
@@ -39,9 +41,23 @@ export default function App() {
     },
   });
 
-  function onSubmit(data: FormData) {
-    console.log(data);
-    // handle form submission here
+  async function onSubmit(data: FormData) {
+    try {
+      const res = await axios.post<{ message: string }>(
+        `${import.meta.env.VITE_MEDIATR_SERVER_LOCATION}/api/v1/mail/send`,
+        data
+      );
+
+      toast("Success", {
+        description: res.data.message,
+      });
+    } catch (error) {
+      if (error instanceof AxiosError) {
+        toast("Failed", {
+          description: error.message,
+        });
+      }
+    }
   }
 
   return (
@@ -112,7 +128,11 @@ export default function App() {
             </FormItem>
           )}
         />
-        <Button type="submit" className="w-full">
+        <Button
+          type="submit"
+          className="w-full"
+          disabled={form.formState.isSubmitting}
+        >
           Send
         </Button>
       </form>

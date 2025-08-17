@@ -8,7 +8,13 @@
   },
   "dependencies": {
     "@hono/node-server": "^1.18.2",
-    "hono": "^4.9.2"
+    "@mailq/bullmq": "workspace:*",
+    "@mailq/utils": "workspace:*",
+    "bullmq": "^5.58.0",
+    "hono": "^4.9.2",
+    "ioredis": "^5.7.0",
+    "resend": "^6.0.1",
+    "zod": "^4.0.17"
   },
   "devDependencies": {
     "@types/node": "^20.11.17",

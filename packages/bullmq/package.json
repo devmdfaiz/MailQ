@@ -14,11 +14,11 @@
   },
   "dependencies": {
     "@mailq/utils": "workspace:*",
-    "bullmq": "^5.58.0",
     "ioredis": "^5.7.0"
   },
   "devDependencies": {
     "@types/node": "^24.3.0",
+    "bullmq": "^5.58.0",
     "tsc-alias": "^1.8.16",
     "tsx": "^4.20.4",
     "typescript": "^5.9.2",

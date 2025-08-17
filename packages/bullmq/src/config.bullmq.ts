@@ -6,7 +6,7 @@ import * as queues from "./queues/queues.bullmq.js"
 export class BullmqHandler {
     private redisUrl: string
     private bullmqOptions: QueueOptions
-    private redisClient: Redis
+    public redisClient: Redis
 
     constructor(redisUrl: string) {
         this.redisUrl = redisUrl

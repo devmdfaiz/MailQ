@@ -3,6 +3,7 @@ import {
     sendMailHighPriorityQueueName,
     sendMailLowPriorityQueueName,
     sendMailMediumPriorityQueueName,
+    sendMailQueueName,
 } from "../constants/constants.bullmq.js";
 import { z } from "zod";
 import type { MailPayloadSchema } from "@mailq/utils/zod";
@@ -33,9 +34,15 @@ export const bullmqQueues = (options: QueueOptions) => {
         optionWithThreeRetries
     );
 
+    const sendMailQueue = new Queue<MailSendPayload>(
+        sendMailQueueName,
+        optionWithThreeRetries
+    );
+
     return {
         sendMailHighPriorityQueue,
         sendMailMediumPriorityQueue,
         sendMailLowPriorityQueue,
+        sendMailQueue
     };
 };

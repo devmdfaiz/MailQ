@@ -28,7 +28,7 @@ const worker = new Worker<Omit<z.infer<typeof MailPayloadSchema>, "priority">, C
 
 worker.on("completed", (job, result) => {
   // If you then you can perform database or any other action
-  console.log(`Job ${job.id} completed with result ${result}`);
+  console.log(`Job ${job.id} completed with result `, result);
 });
 
 worker.on("failed", (job, err) => {

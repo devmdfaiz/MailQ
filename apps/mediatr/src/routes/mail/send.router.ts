@@ -5,7 +5,7 @@ import { Hono } from "hono";
 
 const mailRouter = new Hono();
 
-mailRouter.get("/send", zValidator("json", MailPayloadSchema), async (c) => {
+mailRouter.post("/send", zValidator("json", MailPayloadSchema), async (c) => {
   const body = c.req.valid("json");
 
   const { priority, ...bodyWithoutPriority } = body;

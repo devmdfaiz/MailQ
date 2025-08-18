@@ -7,8 +7,7 @@ const app = new Hono()
 app.use(
     cors({
         origin: process.env.CLIENT_SERVER_LOCATION!,
-        allowMethods: ['POST', 'GET', 'OPTIONS'],
-        // credentials: true,
+        allowMethods: ['POST', 'GET', 'OPTIONS', "PUT"],
     })
 )
 

@@ -1,1 +1,1 @@
-export * from "./config.bullmq.js"
+export * from "./config.bullmq.js";

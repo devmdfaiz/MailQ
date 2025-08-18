@@ -1,6 +1,6 @@
 import { zValidator } from "@hono/zod-validator";
 import { MailPayloadSchema } from "@mailq/utils/zod";
-import { queues } from "@mediatr/bullMQ/config.bullmq.js"
+import { queues } from "@mediatr/bullMQ/config.bullmq.js";
 import { Hono } from "hono";
 
 const mailRouter = new Hono();

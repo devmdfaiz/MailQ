@@ -7,7 +7,10 @@ import type { MailPayloadSchema } from "@mailq/utils/zod";
 import { Worker } from "bullmq";
 import type z from "zod";
 
-const worker = new Worker<Omit<z.infer<typeof MailPayloadSchema>, "priority">, void>(
+const worker = new Worker<
+  Omit<z.infer<typeof MailPayloadSchema>, "priority">,
+  void
+>(
   queuesName.sendMailMediumPriorityQueueName,
   async (job) => {
     await queues.sendMailQueue.add("send-mail", job.data);

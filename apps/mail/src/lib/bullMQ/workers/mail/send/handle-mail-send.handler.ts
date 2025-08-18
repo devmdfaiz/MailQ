@@ -4,18 +4,20 @@ import type { CreateEmailResponseSuccess } from "resend";
 import type z from "zod";
 
 export class HandleMailSend {
-    static send = async (job: Omit<z.infer<typeof MailPayloadSchema>, "priority">): Promise<CreateEmailResponseSuccess> => {
-        const { data, error } = await resend.emails.send({
-            from: process.env.SENDER_MAIL!,
-            to: [job.to],
-            subject: job.subject,
-            html: job.html,
-        });
+  static send = async (
+    job: Omit<z.infer<typeof MailPayloadSchema>, "priority">
+  ): Promise<CreateEmailResponseSuccess> => {
+    const { data, error } = await resend.emails.send({
+      from: process.env.SENDER_MAIL!,
+      to: [job.to],
+      subject: job.subject,
+      html: job.html,
+    });
 
-        if (error) {
-            throw error
-        }
-
-        return data
+    if (error) {
+      throw error;
     }
+
+    return data;
+  };
 }

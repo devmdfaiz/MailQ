@@ -29,12 +29,11 @@ const worker = new Worker<
   }
 );
 
-worker.on("completed", (job, result) => {
-  // If you then you can perform database or any other action
-  console.log(`Job ${job.id} completed with result `, result);
+worker.on("completed", async (job, result) => {
+  await HandleMailSend.onComplete(job.data, result);
 });
 
-worker.on("failed", (job, err) => {
+worker.on("failed", async (job, err) => {
   if (!job) return;
 
   const jobData = job.data;
@@ -42,6 +41,5 @@ worker.on("failed", (job, err) => {
   const maxAttempts = job?.opts?.attempts ?? 1;
   if (job.attemptsMade < maxAttempts) return;
 
-  console.error(`Job ${job.id} failed: ${err.message}`);
-  // Log this msg on Sentry for DLQ or create a DLQ Queue
+  await HandleMailSend.onFailed(jobData, err);
 });

@@ -53,6 +53,8 @@ It contains multiple applications and shared packages used across different serv
 - Provides a user-friendly UI to interact with backend services.  
 - Supports modern frontend tooling and development experience.
 
+---
+
 ## 📦 Shared Packages
 
 ### 1. **BullMQ Config (`./packages/bullmq`)**
